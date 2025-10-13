@@ -133,7 +133,7 @@ export default function HomeClient() {
         {/* Header Section */}
         <div className="text-center">
           <h1 className="mb-2 font-serif font-bold text-4xl text-gray-900 dark:text-white md:text-5xl">
-            Cosmic Dashboard
+            Astrologer&apos;s Almanac
           </h1>
           <p className="text-gray-600 text-lg dark:text-gray-300">
             Your real-time connection to the celestial sphere
