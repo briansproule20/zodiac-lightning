@@ -134,7 +134,6 @@ Use a mystical, insightful, and empowering tone. Make it feel deeply personal an
       model: openai('gpt-4o'),
       prompt,
       temperature: 0.85,
-      maxTokens: 2000,
     });
 
     return result.toTextStreamResponse();

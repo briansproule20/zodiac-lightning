@@ -153,7 +153,6 @@ Use a warm, insightful, and balanced tone. Be honest about both strengths and ch
       model: openai('gpt-4o'),
       prompt,
       temperature: 0.85,
-      maxTokens: 2500,
     });
 
     return result.toTextStreamResponse();

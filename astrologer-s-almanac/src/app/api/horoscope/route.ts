@@ -75,7 +75,6 @@ Use an enchanting and mystical tone, as if speaking directly to the person seeki
       model: openai('gpt-4o'),
       prompt,
       temperature: 0.8,
-      maxTokens: 800,
     });
 
     return result.toTextStreamResponse();
