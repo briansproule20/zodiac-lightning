@@ -50,9 +50,9 @@ const models = [
 ];
 
 const suggestions = [
-  'Can you explain how to play tennis?',
-  'Write me a code snippet of how to use the vercel ai sdk to create a chatbot',
-  'How do I make a really good fish taco?',
+  'What does my zodiac sign say about my personality?',
+  'How do the current planetary alignments affect my life?',
+  'What is my rising sign and what does it mean?',
 ];
 
 const ChatBotDemo = () => {

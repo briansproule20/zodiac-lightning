@@ -15,8 +15,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Echo Chat',
-  description: 'AI-powered chat application with Echo billing integration',
+  title: "Astrologer's Almanac",
+  description: 'Your personal guide to the stars - AI-powered astrological insights and guidance',
+  icons: {
+    icon: '/favicon.png',
+    apple: '/icon.png',
+  },
+  openGraph: {
+    title: "Astrologer's Almanac",
+    description: 'Your personal guide to the stars - AI-powered astrological insights and guidance',
+    images: ['/icon.png'],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Astrologer's Almanac",
+    description: 'Your personal guide to the stars - AI-powered astrological insights and guidance',
+    images: ['/icon.png'],
+  },
 };
 
 export default function RootLayout({
@@ -30,7 +46,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} flex h-screen flex-col antialiased`}
       >
         <Providers>
-          <Header title="Echo Chat" />
+          <Header title="Astrologer's Almanac" />
           <div className="min-h-0 flex-1">{children}</div>
         </Providers>
       </body>
