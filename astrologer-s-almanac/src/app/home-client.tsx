@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Calendar, Clock, Moon, Star, Sun, Sparkles } from 'lucide-react';
+import { Calendar, Clock, Moon, Star, Sun, Sparkles, Compass } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
@@ -149,7 +149,7 @@ export default function HomeClient() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid gap-6 md:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="flex flex-col items-center space-y-2 rounded-lg bg-purple-50 p-4 dark:bg-purple-900/20">
                 <Calendar className="h-8 w-8 text-purple-600 dark:text-purple-400" />
                 <div className="text-center">
@@ -193,120 +193,115 @@ export default function HomeClient() {
                   </div>
                 </div>
               </div>
-            </div>
-          </CardContent>
-        </Card>
 
-        {/* Celestial Information Grid */}
-        <div className="grid gap-6 lg:grid-cols-2">
-          {/* Current Astrological Season */}
-          <Card className="border-indigo-200 bg-white/80 backdrop-blur-sm dark:border-indigo-800/30 dark:bg-indigo-950/30">
-            <CardHeader>
-              <CardTitle className="flex items-center font-serif text-xl text-gray-900 dark:text-white">
-                <Sun className="mr-3 h-6 w-6 text-indigo-600 dark:text-indigo-400" />
-                Astrological Season
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="text-center">
-                <div className="mb-2 text-5xl">
-                  {zodiacSeason === 'Aries' && '♈'}
-                  {zodiacSeason === 'Taurus' && '♉'}
-                  {zodiacSeason === 'Gemini' && '♊'}
-                  {zodiacSeason === 'Cancer' && '♋'}
-                  {zodiacSeason === 'Leo' && '♌'}
-                  {zodiacSeason === 'Virgo' && '♍'}
-                  {zodiacSeason === 'Libra' && '♎'}
-                  {zodiacSeason === 'Scorpio' && '♏'}
-                  {zodiacSeason === 'Sagittarius' && '♐'}
-                  {zodiacSeason === 'Capricorn' && '♑'}
-                  {zodiacSeason === 'Aquarius' && '♒'}
-                  {zodiacSeason === 'Pisces' && '♓'}
-                </div>
-                <h3 className="mb-2 font-serif font-bold text-2xl text-gray-900 dark:text-white">
-                  {zodiacSeason} Season
-                </h3>
-                <p className="text-gray-600 text-sm dark:text-gray-400">
-                  The Sun is currently transiting through {zodiacSeason}
-                </p>
-              </div>
-              <Link href="/horoscope">
-                <Badge className="w-full cursor-pointer justify-center bg-indigo-600 hover:bg-indigo-700">
-                  Get Your Daily Horoscope →
-                </Badge>
-              </Link>
-            </CardContent>
-          </Card>
-
-          {/* Moon Phase */}
-          <Card className="border-blue-200 bg-white/80 backdrop-blur-sm dark:border-blue-800/30 dark:bg-blue-950/30">
-            <CardHeader>
-              <CardTitle className="flex items-center font-serif text-xl text-gray-900 dark:text-white">
-                <Moon className="mr-3 h-6 w-6 text-blue-600 dark:text-blue-400" />
-                Lunar Phase
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="text-center">
-                <div className="mb-2 text-5xl">🌙</div>
-                <h3 className="mb-2 font-serif font-bold text-2xl text-gray-900 dark:text-white">
-                  {moonPhase}
-                </h3>
-                <p className="text-gray-600 text-sm dark:text-gray-400">
-                  Current lunar cycle phase
-                </p>
-              </div>
-              <Link href="/moon-phases">
-                <Badge className="w-full cursor-pointer justify-center bg-blue-600 hover:bg-blue-700">
-                  Explore Moon Phases →
-                </Badge>
-              </Link>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Planetary Energies - Explained */}
-        <Card className="border-purple-200 bg-white/80 backdrop-blur-sm dark:border-purple-800/30 dark:bg-purple-950/30">
-          <CardHeader>
-            <CardTitle className="flex items-center font-serif text-2xl text-gray-900 dark:text-white">
-              <Star className="mr-3 h-6 w-6 text-purple-600 dark:text-purple-400" />
-              The 10 Celestial Bodies
-            </CardTitle>
-            <p className="mt-2 text-gray-600 text-sm dark:text-gray-400">
-              Each celestial body represents different energies and aspects of your life. The 7 classical planets visible to ancient astrologers (Sun through Saturn) were joined by the outer planets (Uranus, Neptune, Pluto) discovered through modern astronomy.
-            </p>
-          </CardHeader>
-          <CardContent>
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {planets.map((planet) => (
-                <div
-                  key={planet.name}
-                  className="group relative overflow-hidden rounded-xl border border-gray-200 bg-white p-5 transition-all hover:shadow-lg dark:border-gray-700 dark:bg-gray-800/50"
-                >
-                  <div className={`absolute inset-0 bg-gradient-to-br opacity-5 transition-opacity group-hover:opacity-10 ${planet.color}`} />
-                  <div className="relative">
-                    <div className="mb-3 flex items-center space-x-3">
-                      <div className={`flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br text-2xl text-white shadow-md ${planet.color}`}>
-                        {planet.symbol}
-                      </div>
-                      <div>
-                        <div className="font-bold text-gray-900 text-lg dark:text-white">
-                          {planet.name}
-                        </div>
-                        <div className="font-medium text-gray-600 text-xs dark:text-gray-400">
-                          {planet.governs}
-                        </div>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 text-sm leading-relaxed dark:text-gray-400">
-                      {planet.description}
-                    </p>
+              <div className="flex flex-col items-center space-y-2 rounded-lg bg-blue-50 p-4 dark:bg-blue-900/20">
+                <Moon className="h-8 w-8 text-blue-600 dark:text-blue-400" />
+                <div className="text-center">
+                  <div className="font-semibold text-gray-700 text-sm dark:text-gray-300">
+                    Moon Phase
+                  </div>
+                  <div className="font-serif text-2xl text-gray-900 dark:text-white">
+                    {moonPhase}
                   </div>
                 </div>
-              ))}
+              </div>
             </div>
           </CardContent>
         </Card>
+
+        {/* Explore Our Features - Call to Actions */}
+        <div className="space-y-4">
+          <div className="text-center">
+            <h2 className="mb-2 font-serif font-bold text-2xl text-gray-900 dark:text-white">
+              Explore Your Cosmic Journey
+            </h2>
+            <p className="text-gray-600 text-sm dark:text-gray-400">
+              Discover personalized insights and guidance through our astrological tools
+            </p>
+          </div>
+          
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <Link href="/horoscope" className="group">
+              <Card className="h-full cursor-pointer border-purple-200/50 bg-white/60 transition-all hover:border-purple-300 hover:bg-white hover:shadow-md backdrop-blur-sm dark:border-purple-800/20 dark:bg-gray-800/30 dark:hover:border-purple-700 dark:hover:bg-gray-800/50">
+                <CardContent className="flex flex-col items-center p-4 text-center">
+                  <div className="mb-3 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 p-3">
+                    <Sparkles className="h-5 w-5 text-white" />
+                  </div>
+                  <h3 className="mb-1 font-semibold text-gray-900 text-sm dark:text-white">
+                    Daily Horoscope
+                  </h3>
+                  <p className="text-gray-500 text-xs dark:text-gray-400">
+                    Cosmic forecasts
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link href="/birth-chart" className="group">
+              <Card className="h-full cursor-pointer border-indigo-200/50 bg-white/60 transition-all hover:border-indigo-300 hover:bg-white hover:shadow-md backdrop-blur-sm dark:border-indigo-800/20 dark:bg-gray-800/30 dark:hover:border-indigo-700 dark:hover:bg-gray-800/50">
+                <CardContent className="flex flex-col items-center p-4 text-center">
+                  <div className="mb-3 rounded-lg bg-gradient-to-br from-indigo-500 to-blue-500 p-3">
+                    <Star className="h-5 w-5 text-white" />
+                  </div>
+                  <h3 className="mb-1 font-semibold text-gray-900 text-sm dark:text-white">
+                    Birth Chart
+                  </h3>
+                  <p className="text-gray-500 text-xs dark:text-gray-400">
+                    Your blueprint
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link href="/compatibility" className="group">
+              <Card className="h-full cursor-pointer border-pink-200/50 bg-white/60 transition-all hover:border-pink-300 hover:bg-white hover:shadow-md backdrop-blur-sm dark:border-pink-800/20 dark:bg-gray-800/30 dark:hover:border-pink-700 dark:hover:bg-gray-800/50">
+                <CardContent className="flex flex-col items-center p-4 text-center">
+                  <div className="mb-3 rounded-lg bg-gradient-to-br from-pink-500 to-rose-500 p-3">
+                    <Compass className="h-5 w-5 text-white" />
+                  </div>
+                  <h3 className="mb-1 font-semibold text-gray-900 text-sm dark:text-white">
+                    Compatibility
+                  </h3>
+                  <p className="text-gray-500 text-xs dark:text-gray-400">
+                    Cosmic connections
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link href="/moon-phases" className="group">
+              <Card className="h-full cursor-pointer border-blue-200/50 bg-white/60 transition-all hover:border-blue-300 hover:bg-white hover:shadow-md backdrop-blur-sm dark:border-blue-800/20 dark:bg-gray-800/30 dark:hover:border-blue-700 dark:hover:bg-gray-800/50">
+                <CardContent className="flex flex-col items-center p-4 text-center">
+                  <div className="mb-3 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-500 p-3">
+                    <Moon className="h-5 w-5 text-white" />
+                  </div>
+                  <h3 className="mb-1 font-semibold text-gray-900 text-sm dark:text-white">
+                    Moon Phases
+                  </h3>
+                  <p className="text-gray-500 text-xs dark:text-gray-400">
+                    Lunar cycles
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link href="/chat" className="group">
+              <Card className="h-full cursor-pointer border-violet-200/50 bg-white/60 transition-all hover:border-violet-300 hover:bg-white hover:shadow-md backdrop-blur-sm dark:border-violet-800/20 dark:bg-gray-800/30 dark:hover:border-violet-700 dark:hover:bg-gray-800/50">
+                <CardContent className="flex flex-col items-center p-4 text-center">
+                  <div className="mb-3 rounded-lg bg-gradient-to-br from-violet-500 to-purple-500 p-3">
+                    <Sparkles className="h-5 w-5 text-white" />
+                  </div>
+                  <h3 className="mb-1 font-semibold text-gray-900 text-sm dark:text-white">
+                    AI Astrologer
+                  </h3>
+                  <p className="text-gray-500 text-xs dark:text-gray-400">
+                    Ask anything
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+        </div>
 
         {/* Understanding Astrology - Educational Section */}
         <Card className="border-indigo-200 bg-white/80 backdrop-blur-sm dark:border-indigo-800/30 dark:bg-indigo-950/30">
@@ -383,56 +378,48 @@ export default function HomeClient() {
           </CardContent>
         </Card>
 
-        {/* Quick Actions */}
-        <div className="grid gap-6 md:grid-cols-3">
-          <Link href="/horoscope">
-            <Card className="group cursor-pointer border-purple-200 bg-white/80 transition-all hover:scale-105 hover:border-purple-300 hover:shadow-lg backdrop-blur-sm dark:border-purple-800/30 dark:bg-purple-950/30">
-              <CardContent className="flex flex-col items-center space-y-3 p-6 text-center">
-                <div className="rounded-full bg-gradient-to-br from-purple-500 to-pink-500 p-4 transition-transform group-hover:scale-110">
-                  <Sparkles className="h-8 w-8 text-white" />
+        {/* Planetary Energies - Explained */}
+        <Card className="border-purple-200 bg-white/80 backdrop-blur-sm dark:border-purple-800/30 dark:bg-purple-950/30">
+          <CardHeader>
+            <CardTitle className="flex items-center font-serif text-2xl text-gray-900 dark:text-white">
+              <Star className="mr-3 h-6 w-6 text-purple-600 dark:text-purple-400" />
+              The 10 Celestial Bodies
+            </CardTitle>
+            <p className="mt-2 text-gray-600 text-sm dark:text-gray-400">
+              Each celestial body represents different energies and aspects of your life. The 7 classical planets visible to ancient astrologers (Sun through Saturn) were joined by the outer planets (Uranus, Neptune, Pluto) discovered through modern astronomy.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {planets.map((planet) => (
+                <div
+                  key={planet.name}
+                  className="group relative overflow-hidden rounded-xl border border-gray-200 bg-white p-5 transition-all hover:shadow-lg dark:border-gray-700 dark:bg-gray-800/50"
+                >
+                  <div className={`absolute inset-0 bg-gradient-to-br opacity-5 transition-opacity group-hover:opacity-10 ${planet.color}`} />
+                  <div className="relative">
+                    <div className="mb-3 flex items-center space-x-3">
+                      <div className={`flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br text-2xl text-white shadow-md ${planet.color}`}>
+                        {planet.symbol}
+                      </div>
+                      <div>
+                        <div className="font-bold text-gray-900 text-lg dark:text-white">
+                          {planet.name}
+                        </div>
+                        <div className="font-medium text-gray-600 text-xs dark:text-gray-400">
+                          {planet.governs}
+                        </div>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed dark:text-gray-400">
+                      {planet.description}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="font-serif font-semibold text-lg text-gray-900 dark:text-white">
-                  Daily Horoscope
-                </h3>
-                <p className="text-gray-600 text-sm dark:text-gray-400">
-                  Get your personalized cosmic forecast
-                </p>
-              </CardContent>
-            </Card>
-          </Link>
-
-          <Link href="/birth-chart">
-            <Card className="group cursor-pointer border-indigo-200 bg-white/80 transition-all hover:scale-105 hover:border-indigo-300 hover:shadow-lg backdrop-blur-sm dark:border-indigo-800/30 dark:bg-indigo-950/30">
-              <CardContent className="flex flex-col items-center space-y-3 p-6 text-center">
-                <div className="rounded-full bg-gradient-to-br from-indigo-500 to-blue-500 p-4 transition-transform group-hover:scale-110">
-                  <Star className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="font-serif font-semibold text-lg text-gray-900 dark:text-white">
-                  Birth Chart
-                </h3>
-                <p className="text-gray-600 text-sm dark:text-gray-400">
-                  Discover your unique celestial blueprint
-                </p>
-              </CardContent>
-            </Card>
-          </Link>
-
-          <Link href="/chat">
-            <Card className="group cursor-pointer border-pink-200 bg-white/80 transition-all hover:scale-105 hover:border-pink-300 hover:shadow-lg backdrop-blur-sm dark:border-pink-800/30 dark:bg-pink-950/30">
-              <CardContent className="flex flex-col items-center space-y-3 p-6 text-center">
-                <div className="rounded-full bg-gradient-to-br from-pink-500 to-rose-500 p-4 transition-transform group-hover:scale-110">
-                  <Sparkles className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="font-serif font-semibold text-lg text-gray-900 dark:text-white">
-                  AI Astrologer
-                </h3>
-                <p className="text-gray-600 text-sm dark:text-gray-400">
-                  Ask the cosmos anything you seek
-                </p>
-              </CardContent>
-            </Card>
-          </Link>
-        </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
